@@ -1,0 +1,44 @@
+{
+	"presets": [
+		{
+			"name": "Pomni",
+			"file": "pomni#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Jax",
+			"file": "jax#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Gangle",
+			"file": "gangle#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Kinger",
+			"file": "kinger#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Zooble",
+			"file": "zooble#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Ribbit",
+			"file": "ribbit#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Smiley",
+			"file": "pcc#emblem.emblem",
+			"author": "mollyinduced"
+		},
+		{
+			"name": "Shotgun",
+			"file": "skull#emblem.emblem",
+			"author": "mollyinduced"
+		}
+	]
+}

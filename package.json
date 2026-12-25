@@ -1,0 +1,17 @@
+{
+  "name": "bo2-emblem-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BO2 (Plutonium T6) emblem editor + API. Static frontend in docs/, Node API in server.js.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import": "node scripts/import-to-db.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,158 @@
+/* ============================================================
+   Shared theme — loaded AFTER style.css so it overrides tokens.
+   Palette/typography from the Emblem Collection design.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+	--bg: #0d0d0f;
+	--panel: #16161a;
+	--panel2: #1c1c21;
+	--surface: #16161a;
+	--line: #2a2a30;
+	--border: #2a2a30;
+	--text: #e8e6e0;
+	--muted: #6b6b72;
+	--accent: #c8a84b;
+	--accent-dim: rgba(200, 168, 75, .12);
+	--accent-line: rgba(200, 168, 75, .38);
+	--accent2: #c8a84b;
+	--danger: #b4453f;
+
+	--display: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+	--body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+	--topbar-h: 56px;
+	--brand-w: 232px;
+}
+
+body { background: var(--bg); color: var(--text); font-family: var(--body); }
+
+/* ---------- Fixed, non-shifting top bar ---------- */
+.topbar {
+	position: sticky; top: 0; z-index: 50;
+	height: var(--topbar-h); min-height: var(--topbar-h);
+	padding: 0 16px; gap: 0;
+	background: var(--surface); border-bottom: 1px solid var(--border);
+}
+
+/* Brand is a fixed-width block so the tabs never move between pages. */
+.brand {
+	width: var(--brand-w); min-width: var(--brand-w); flex: none;
+	display: flex; align-items: center; gap: 9px;
+	text-decoration: none; color: var(--text);
+	font-family: var(--display); font-weight: 700;
+	letter-spacing: .1em; text-transform: uppercase; font-size: 15px;
+}
+.brand-mark {
+	font-size: 11px; letter-spacing: .18em; color: var(--accent);
+	background: var(--accent-dim); border: 1px solid var(--accent-line);
+	padding: 3px 7px; line-height: 1;
+}
+.brand-name { white-space: nowrap; }
+.brand small { display: none; }              /* hide the old build stamp inline */
+
+/* ---------- Tabs ---------- */
+.nav { display: flex; gap: 2px; margin: 0; flex: none; }
+.nav a {
+	font-family: var(--display); font-weight: 600;
+	font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+	color: var(--muted); text-decoration: none;
+	padding: 0 16px; height: 34px; display: flex; align-items: center;
+	border: 1px solid transparent; border-radius: 0;
+}
+.nav a:hover { color: var(--text); background: transparent; border-color: var(--border); }
+.nav a.active {
+	color: var(--accent); background: var(--accent-dim);
+	border-color: var(--accent-line); font-weight: 700;
+}
+
+/* ---------- Toolbar groups (keeps Submit out of the middle) ---------- */
+.tools { display: flex; align-items: center; gap: 8px; }
+.tools + .tools { margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--border); }
+
+/* ---------- Buttons ---------- */
+.btn {
+	font-family: var(--display); font-weight: 600;
+	letter-spacing: .08em; text-transform: uppercase; font-size: 12px;
+	background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+	border-radius: 0; padding: 8px 14px;
+	transition: border-color .15s, background .15s, color .15s;
+}
+.btn:hover { border-color: var(--accent-line); color: var(--accent); }
+.btn.primary { background: var(--accent-dim); border-color: var(--accent-line); color: var(--accent); font-weight: 700; }
+.btn.primary:hover { background: rgba(200, 168, 75, .22); border-color: var(--accent); }
+.btn.sm { padding: 5px 10px; font-size: 11px; }
+.btn.danger { background: rgba(180, 69, 63, .14); border-color: rgba(180, 69, 63, .5); color: #e2867f; }
+.btn.danger:hover { background: rgba(180, 69, 63, .26); border-color: var(--danger); color: #ffb3ac; }
+/* "Submit" reads as its own action, not another file button */
+#btn-submit { border-color: var(--accent-line); color: var(--accent); }
+
+/* ---------- Headings / panels ---------- */
+h1, h2 { font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.panel, .panelcol, .libcard, .modal-box, .lockbox { border-radius: 0; }
+.count { font-family: var(--display); letter-spacing: .1em; text-transform: uppercase; font-size: 11px; color: var(--muted); }
+
+/* ---------- Inputs ---------- */
+.hex, .search, .slotnum, .lockinput, .name, input[type=text], textarea {
+	border-radius: 0; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+}
+.hex:focus, .search:focus, .slotnum:focus, .lockinput:focus, textarea:focus { outline: none; border-color: var(--accent-line); }
+.slotpick, .plutochk { font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; font-size: 11px; }
+.plutochk { border-radius: 0; background: var(--panel2); }
+.plutochk:hover { border-color: var(--accent-line); }
+
+/* ---------- Library cards ---------- */
+.libcard { transition: border-color .2s, transform .2s; }
+.libcard:hover { border-color: var(--accent); transform: translateY(-3px); }
+.libname { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
+.libauthor { font-size: 11px; }
+.libactions .btn { border-radius: 0; }
+
+/* ---------- Editor chrome ---------- */
+.canvas-wrap { border-radius: 0; border-color: var(--accent); }
+.library, .panel { background: var(--surface); }
+.layer { border-radius: 0; }
+.layer.selected { border-color: var(--accent); background: var(--accent-dim); }
+.layer .lnum { border-radius: 0; background: var(--bg); color: var(--accent); }
+.layer.selected .lnum { background: var(--accent); color: #14140f; }
+.preset { border-radius: 0; }
+.preset:hover { border-color: var(--accent); }
+.grid .cell { border-radius: 0; }
+.grid .cell:hover { border-color: var(--accent); }
+.tabs button { border-radius: 0; font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.tabs button.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-line); }
+.toast { border-radius: 0; font-size: 13px; }
+.library-title { font-family: var(--display); letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+
+/* Build stamp lives bottom-left, out of the way */
+.buildstamp {
+	position: fixed; left: 8px; bottom: 6px; z-index: 5;
+	font-family: monospace; font-size: 10px; color: #3a3a42; pointer-events: none;
+}
+
+/* ---- Photo → Emblem ---- */
+.img2box { width: min(620px, 95vw); max-height: 92vh; overflow-y: auto; }
+.img2body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+.img2previews { display: flex; gap: 16px; justify-content: center; }
+.img2col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.img2col > span { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #7a7a86; }
+.img2col small { font-size: 10px; color: #6a6a74; }
+/* checkerboard so transparency (removed bg) reads clearly */
+.img2canvwrap {
+	position: relative; width: 220px; height: 220px; border: 1px solid #2a2a30;
+	background-image: linear-gradient(45deg, #17171b 25%, transparent 25%), linear-gradient(-45deg, #17171b 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #17171b 75%), linear-gradient(-45deg, transparent 75%, #17171b 75%);
+	background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; background-color: #0e0e11;
+}
+.img2canvwrap canvas { position: absolute; inset: 0; width: 220px; height: 220px; image-rendering: auto; }
+#img2src.selecting { cursor: crosshair; }
+
+.img2section { border: 1px solid #23232a; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #101014; }
+.img2sechead { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #cfcfd6; }
+.img2sechead small { font-weight: 400; color: #6a6a74; text-transform: none; letter-spacing: 0; }
+.img2check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c7c7cf; }
+.img2inline { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 11px; color: #8a8a94; }
+.img2tolrange { width: 120px; }
+
+.img2progress { height: 8px; background: #1a1a1f; border: 1px solid #2a2a30; overflow: hidden; }
+.img2bar { height: 100%; width: 0; background: var(--accent, #c8a84b); transition: width .12s linear; }
+.img2actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

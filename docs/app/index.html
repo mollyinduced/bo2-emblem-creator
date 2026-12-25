@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BO2 Emblem Creator — Editor</title>
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/app/style.css?v=20260724d">
+	<link rel="stylesheet" href="/library/library.css?v=20260724d">
+	<link rel="stylesheet" href="/shared/theme.css?v=20260724d">
+</head>
+<body>
+	<div id="errbar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#e5484d;color:#fff;font:13px/1.4 monospace;padding:8px 12px;white-space:pre-wrap"></div>
+	<script>
+		window.__BUILD = "2026-07-24-d";
+		(function () {
+			function show(msg) {
+				var e = document.getElementById("errbar");
+				if (!e) return;
+				e.style.display = "block";
+				e.textContent = "⚠ Error (build " + window.__BUILD + "): " + msg + "\nTell Claude this text. Try Ctrl+Shift+R to hard-refresh.";
+			}
+			window.addEventListener("error", function (ev) {
+				show((ev.message || ev.error) + (ev.filename ? "  @ " + ev.filename.split("/").pop() + ":" + ev.lineno : ""));
+			});
+			window.addEventListener("unhandledrejection", function (ev) { show("promise: " + (ev.reason && ev.reason.message || ev.reason)); });
+		})();
+	</script>
+	<header class="topbar">
+		<a class="brand" href="/"><span class="brand-mark">BO2</span><span class="brand-name">Emblem Creator</span></a>
+		<nav class="nav">
+			<a href="/" class="active">Editor</a>
+			<a href="/library">Library</a>
+			<a href="/panel">Panel</a>
+		</nav>
+		<div class="spacer"></div>
+
+		<div class="tools">
+			<span id="layercount" class="count">0 / 32 layers</span>
+			<label class="slotpick" title="Emblem slot — exports as N#emblem.emblem, named Emblem_N">Slot
+				<input id="slot" class="slotnum" type="number" min="1" max="99" value="1">
+			</label>
+			<label id="plutowrap" class="plutochk" title="Import: browse the Plutonium players folder. Export: download, then open that folder." hidden>
+				<input id="usepluto" type="checkbox"> Plutonium
+			</label>
+		</div>
+
+		<div class="tools">
+			<button id="btn-new" class="btn">New</button>
+			<button id="btn-import" class="btn">Import</button>
+			<button id="btn-photo" class="btn" title="Turn any photo into a 32-layer emblem">Photo →</button>
+			<button id="btn-export" class="btn primary">Export</button>
+			<div class="menu">
+				<button class="btn" id="btn-more">&#9662;</button>
+				<div class="menu-list" id="more-menu">
+					<button id="btn-export-raw">Export raw block (1408 B)</button>
+					<button id="btn-export-png">Export preview PNG</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="tools">
+			<button id="btn-submit" class="btn">Submit</button>
+		</div>
+
+		<input id="file" type="file" accept=".emblem" hidden>
+		<input id="imgfile" type="file" accept="image/*" hidden>
+	</header>
+	<div class="buildstamp">build 0724d</div>
+
+	<main class="workspace">
+		<aside id="library" class="library">
+			<div class="library-head">
+				<span class="library-title">Library</span>
+				<button id="lib-toggle" class="lib-toggle" title="Collapse library">&laquo;</button>
+			</div>
+			<div id="library-list" class="library-list"></div>
+		</aside>
+
+		<section class="stage">
+			<div class="canvas-wrap">
+				<canvas id="canvas" width="512" height="512"></canvas>
+			</div>
+			<p class="hint">Drag to move &middot; Scroll to scale &middot; Right-drag to rotate</p>
+			<details id="calib" class="calib">
+				<summary>&#9881; Calibration (this is currently 1:1 for BO2 Plutonium)</summary>
+				<div class="calib-body">
+					<label>Shape size <span id="cv-base" class="val">1.07</span>
+						<input id="c-base" type="range" min="0.4" max="1.6" step="0.01" value="1.07"></label>
+					<label>Spread <span id="cv-pos" class="val">1.09</span>
+						<input id="c-pos" type="range" min="0.4" max="1.8" step="0.01" value="1.09"></label>
+					<button id="c-reset" class="btn sm">Reset</button>
+					<span class="calib-note">Adjust until an emblem matches the in-game editor. Saved automatically.</span>
+				</div>
+			</details>
+		</section>
+
+		<aside class="panel">
+			<div class="layers-head">
+				<h2>Layers <small>(top = front)</small></h2>
+				<div class="layers-actions">
+					<button id="btn-add" class="btn sm" title="Add layer">+ Add</button>
+				</div>
+			</div>
+			<ul id="layers" class="layers"></ul>
+
+			<div id="props" class="props" hidden>
+				<div class="prop-row">
+					<button id="prop-shape" class="shape-btn">
+						<canvas id="shape-thumb" width="48" height="48"></canvas>
+						<span id="shape-name">—</span>
+					</button>
+				</div>
+
+				<label class="prop">Colour
+					<div class="color-row">
+						<input id="color" type="color" value="#ffffff">
+						<input id="hex" class="hex" value="#FFFFFFFF" maxlength="9">
+					</div>
+				</label>
+				<label class="prop">Opacity <span id="v-alpha" class="val">100%</span>
+					<input id="alpha" type="range" min="0" max="1" step="0.01" value="1">
+				</label>
+
+				<div class="grid2">
+					<label class="prop">Pos X <span id="v-x" class="val">0.00</span>
+						<input id="x" type="range" min="-1.5" max="1.5" step="0.005" value="0"></label>
+					<label class="prop">Pos Y <span id="v-y" class="val">0.00</span>
+						<input id="y" type="range" min="-1.5" max="1.5" step="0.005" value="0"></label>
+					<label class="prop">Scale X <span id="v-sx" class="val">1.00&times;</span>
+						<input id="sx" type="range" min="-4" max="4" step="0.02" value="0"></label>
+					<label class="prop">Scale Y <span id="v-sy" class="val">1.00&times;</span>
+						<input id="sy" type="range" min="-4" max="4" step="0.02" value="0"></label>
+				</div>
+				<label class="prop">Rotation <span id="v-rot" class="val">0&deg;</span>
+					<input id="rot" type="range" min="-180" max="180" step="1" value="0"></label>
+
+				<div class="toggles">
+					<label><input id="outlined" type="checkbox"> Outlined</label>
+					<label><input id="flipped" type="checkbox"> Flipped</label>
+					<label><input id="lockscale" type="checkbox" checked> Lock scale</label>
+				</div>
+
+				<div class="prop-actions">
+					<button id="btn-dup" class="btn sm">Duplicate</button>
+					<button id="btn-del" class="btn sm danger">Delete</button>
+				</div>
+			</div>
+		</aside>
+	</main>
+
+	<!-- Shape picker -->
+	<div id="picker" class="modal" hidden>
+		<div class="modal-box">
+			<div class="modal-head">
+				<div id="picker-tabs" class="tabs"></div>
+				<input id="picker-search" class="search" placeholder="Search shapes…">
+				<button id="picker-close" class="btn picker-close" title="Close (Esc)">✕ Close</button>
+			</div>
+			<div id="picker-grid" class="grid"></div>
+		</div>
+	</div>
+
+	<!-- Browse the Plutonium players folder -->
+	<div id="plutopick" class="modal" hidden>
+		<div class="modal-box plutobox">
+			<div class="modal-head">
+				<strong>Plutonium players folder</strong>
+				<span id="plutodir" class="calib-note"></span>
+				<div class="spacer"></div>
+				<button id="plutoclose" class="btn picker-close" title="Close (Esc)">✕ Close</button>
+			</div>
+			<ul id="plutolist" class="plutolist"></ul>
+		</div>
+	</div>
+
+	<!-- Submit an emblem for review -->
+	<div id="submitmodal" class="modal" hidden>
+		<div class="modal-box submitbox">
+			<div class="modal-head">
+				<strong>Submit your emblem</strong>
+				<div class="spacer"></div>
+				<button id="subclose" class="btn picker-close" title="Close (Esc)">✕ Close</button>
+			</div>
+			<form id="subform" class="subform">
+				<div class="subpreview"><canvas id="subcanvas" width="256" height="256"></canvas></div>
+				<div class="subfields">
+					<label>Username <span class="req">*</span>
+						<input id="subuser" class="hex" maxlength="32" placeholder="Your name" required>
+					</label>
+					<label>Title <span class="req">*</span>
+						<input id="subtitle" class="hex" maxlength="64" placeholder="Emblem name" required>
+					</label>
+					<label>Description
+						<textarea id="subdesc" class="hex subdesc" maxlength="500" rows="4"
+							placeholder="Anything you want the reviewer to know…"></textarea>
+					</label>
+					<!-- Captcha mounts here once a public domain + keys are configured. -->
+					<div id="subcaptcha" class="subcaptcha" hidden></div>
+					<div id="suberr" class="lockerr" hidden></div>
+					<div class="subactions">
+						<span id="sublayers" class="calib-note"></span>
+						<button class="btn primary" type="submit">Submit for review</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Photo → Emblem -->
+	<div id="img2modal" class="modal" hidden>
+		<div class="modal-box img2box">
+			<div class="modal-head">
+				<strong>Photo → Emblem</strong>
+				<span class="calib-note">Approximates your image with shape layers.</span>
+				<div class="spacer"></div>
+				<button id="img2close" class="btn picker-close" title="Close (Esc)">✕ Close</button>
+			</div>
+			<div class="img2body">
+				<div class="img2previews">
+					<div class="img2col">
+						<span>Source (styled)</span>
+						<div class="img2canvwrap"><canvas id="img2src" width="220" height="220"></canvas></div>
+						<small id="img2reghint" class="calib-note">Tip: drag on this image to crop to a region</small>
+					</div>
+					<div class="img2col"><span>Emblem preview</span><div class="img2canvwrap"><canvas id="img2out" width="220" height="220"></canvas></div></div>
+				</div>
+
+				<div class="img2section">
+					<div class="img2sechead">Style filter <small>— make it look hand-drawn before tracing</small></div>
+					<label class="img2check"><input id="img2cartoon" type="checkbox" checked> Cartoonize (flatten &amp; posterize)</label>
+					<div class="grid2">
+						<label class="prop">Color levels <span id="img2levelsval" class="val">6</span>
+							<input id="img2levels" type="range" min="2" max="12" step="1" value="6"></label>
+						<label class="prop">Smoothing <span id="img2smoothval" class="val">2</span>
+							<input id="img2smooth" type="range" min="0" max="6" step="1" value="2"></label>
+						<label class="prop">Saturation <span id="img2satval" class="val">1.15</span>
+							<input id="img2sat" type="range" min="0.6" max="2" step="0.05" value="1.15"></label>
+						<label class="prop">Outline ink <span id="img2outlineval" class="val">0.0</span>
+							<input id="img2outline" type="range" min="0" max="1" step="0.05" value="0"></label>
+					</div>
+					<label class="img2check"><input id="img2removebg" type="checkbox"> Remove background
+						<span class="img2inline">tolerance <input id="img2tol" type="range" min="8" max="120" step="2" value="42" class="img2tolrange"></span>
+					</label>
+					<div class="img2actions">
+						<button id="img2region" class="btn sm">Crop region</button>
+						<button id="img2regionclear" class="btn sm" hidden>Full image</button>
+						<button id="img2pick" class="btn sm">Choose image…</button>
+					</div>
+				</div>
+
+				<div class="img2section">
+					<div class="grid2">
+						<label class="prop">Detail / layers <span id="img2layerval" class="val">32</span>
+							<input id="img2layers" type="range" min="8" max="32" step="1" value="32"></label>
+						<label class="prop">Quality
+							<select id="img2quality" class="hex">
+								<option value="fast">Fast (~15s)</option>
+								<option value="balanced" selected>Balanced (~40s)</option>
+								<option value="fine">Fine — most detail (~90s)</option>
+							</select>
+						</label>
+					</div>
+					<div id="img2progress" class="img2progress" hidden><div id="img2bar" class="img2bar"></div></div>
+					<div class="img2actions">
+						<button id="img2go" class="btn primary" disabled>Generate</button>
+						<button id="img2apply" class="btn" hidden>Use these layers</button>
+						<span id="img2status" class="calib-note"></span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div id="toast" class="toast" hidden></div>
+
+	<script src="/shared/config.js?v=20260724d"></script>
+	<script src="/app/shapes.js?v=20260724d"></script>
+	<script src="/app/emblem.js?v=20260724d"></script>
+	<script src="/app/render.js?v=20260724d"></script>
+	<script src="/app/imgfilters.js?v=20260724d"></script>
+	<script src="/app/img2emblem.js?v=20260724d"></script>
+	<script src="/app/app.js?v=20260724d"></script>
+</body>
+</html>

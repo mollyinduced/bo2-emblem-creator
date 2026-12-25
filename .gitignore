@@ -1,0 +1,8 @@
+*.lnk
+*.7z
+*.bat
+generate/backgrounds/*
+.env
+data/
+
+node_modules/

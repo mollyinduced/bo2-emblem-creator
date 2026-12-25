@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BO2 Emblem Creator — Library</title>
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/app/style.css?v=20260724d">
+	<link rel="stylesheet" href="/library/library.css?v=20260724d">
+	<link rel="stylesheet" href="/shared/theme.css?v=20260724d">
+</head>
+<body>
+	<header class="topbar">
+		<a class="brand" href="/"><span class="brand-mark">BO2</span><span class="brand-name">Emblem Creator</span></a>
+		<nav class="nav">
+			<a href="/">Editor</a>
+			<a href="/library" class="active">Library</a>
+			<a href="/panel">Panel</a>
+		</nav>
+		<div class="spacer"></div>
+		<div class="tools">
+			<span id="count" class="count"></span>
+			<input id="search" class="search navsearch" placeholder="Search emblems…">
+			<label id="plutowrap" class="plutochk" title="After downloading, open the Plutonium players folder so you can drop the file in." hidden>
+				<input id="usepluto" type="checkbox"> Plutonium
+			</label>
+		</div>
+	</header>
+	<div class="buildstamp">build 0724d</div>
+
+	<main class="libmain">
+		<section class="libhead">
+			<div class="tag">Plutonium · Black Ops II</div>
+			<h1>Emblem Collection</h1>
+			<div class="divider"></div>
+			<p class="subtitle">
+				Custom emblems you can import straight into your game.<br>
+				Drop the <code>.emblem</code> file into your BO2 players folder and it's ready.
+			</p>
+		</section>
+
+		<section class="howto">
+			<h2>How to install</h2>
+			<ol>
+				<li>Download the <code>.emblem</code> file below.</li>
+				<li>Open <code>%localappdata%\Plutonium\storage\t6\players</code></li>
+				<li>Paste it there, replacing an existing slot if prompted.</li>
+				<li>Launch BO2 — the emblem loads automatically.</li>
+			</ol>
+		</section>
+
+		<div id="grid" class="libgrid"></div>
+		<p id="empty" class="library-empty" hidden>No emblems in the library yet.</p>
+	</main>
+
+	<div id="toast" class="toast" hidden></div>
+
+	<script src="/shared/config.js?v=20260724d"></script>
+	<script src="/app/shapes.js?v=20260724d"></script>
+	<script src="/app/emblem.js?v=20260724d"></script>
+	<script src="/app/render.js?v=20260724d"></script>
+	<script src="/library/library.js?v=20260724d"></script>
+</body>
+</html>

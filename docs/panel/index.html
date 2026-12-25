@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>BO2 Emblem Creator — Panel</title>
+	<link rel="icon" type="image/png" href="/icon.png">
+	<link rel="stylesheet" href="/app/style.css?v=20260724d">
+	<link rel="stylesheet" href="/library/library.css?v=20260724d">
+	<link rel="stylesheet" href="/panel/panel.css?v=20260724d">
+	<link rel="stylesheet" href="/shared/theme.css?v=20260724d">
+</head>
+<body>
+	<header class="topbar">
+		<a class="brand" href="/"><span class="brand-mark">BO2</span><span class="brand-name">Emblem Creator</span></a>
+		<nav class="nav">
+			<a href="/">Editor</a>
+			<a href="/library">Library</a>
+			<a href="/panel" class="active">Panel</a>
+		</nav>
+		<div class="spacer"></div>
+		<div class="tools">
+			<span id="who" class="count" hidden></span>
+			<button id="logout" class="btn sm" hidden>Sign out</button>
+		</div>
+	</header>
+	<div class="buildstamp">build 0724d</div>
+
+	<!-- Locked state -->
+	<div id="lock" class="lock">
+		<form id="loginform" class="lockbox" autocomplete="off">
+			<div class="lockicon">&#128274;</div>
+			<h1>Library Panel</h1>
+			<p class="locksub">Enter your ID and PIN to manage the library.</p>
+			<label>ID
+				<input id="lid" class="lockinput" inputmode="numeric" autocomplete="off" required>
+			</label>
+			<label>PIN
+				<input id="lpin" class="lockinput" type="password" inputmode="numeric" autocomplete="off" required>
+			</label>
+			<div id="lockerr" class="lockerr" hidden></div>
+			<button class="btn primary lockbtn" type="submit">Sign in</button>
+		</form>
+	</div>
+
+	<!-- Unlocked panel -->
+	<main id="panel" class="panelmain" hidden>
+		<section class="panelcol">
+			<h2>Add / replace an emblem</h2>
+			<form id="addform" class="addform">
+				<label>Emblem file (.emblem)
+					<input id="afile" type="file" accept=".emblem" required>
+				</label>
+				<label>Display name
+					<input id="aname" class="hex" placeholder="e.g. Pomni" required>
+				</label>
+				<label>Author
+					<input id="aauthor" class="hex" placeholder="e.g. mollyinduced">
+				</label>
+				<label>Saved as
+					<input id="afilename" class="hex" placeholder="pomni.emblem">
+				</label>
+				<button class="btn primary" type="submit">Add to library</button>
+				<span class="calib-note">Uploading a file that already exists replaces it.</span>
+			</form>
+		</section>
+
+		<section class="panelcol grow">
+			<h2>Submissions <span id="scount" class="count"></span></h2>
+			<ul id="slist" class="plist subslist"></ul>
+
+			<h2 class="mt">Library <span id="pcount" class="count"></span></h2>
+			<ul id="plist" class="plist"></ul>
+		</section>
+	</main>
+
+	<div id="toast" class="toast" hidden></div>
+
+	<script src="/shared/config.js?v=20260724d"></script>
+	<script src="/app/shapes.js?v=20260724d"></script>
+	<script src="/app/emblem.js?v=20260724d"></script>
+	<script src="/app/render.js?v=20260724d"></script>
+	<script src="/panel/panel.js?v=20260724d"></script>
+</body>
+</html>

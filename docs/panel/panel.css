@@ -1,0 +1,50 @@
+/* Panel: lock screen + management UI */
+/* [hidden] must beat the display rules below (same trap as the shape-picker modal). */
+.lock[hidden], .panelmain[hidden] { display: none !important; }
+
+.lock { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.lockbox {
+	width: min(360px, 100%); background: var(--panel); border: 1px solid var(--line);
+	border-radius: 14px; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; text-align: center;
+	box-shadow: 0 12px 40px rgba(0,0,0,.45);
+}
+.lockicon { font-size: 30px; }
+.lockbox h1 { font-size: 19px; margin: 0; }
+.locksub { color: var(--muted); font-size: 12px; margin: 0 0 6px; }
+.lockbox label { display: flex; flex-direction: column; gap: 5px; text-align: left; color: var(--muted); font-size: 12px; }
+.lockinput {
+	background: var(--panel2); border: 1px solid var(--line); color: var(--text);
+	border-radius: 8px; padding: 12px 14px; font-size: 20px; letter-spacing: 5px; text-align: center;
+	font-family: monospace;
+}
+.lockinput:focus { outline: none; border-color: var(--accent); }
+.lockbtn { margin-top: 6px; padding: 11px; font-size: 14px; }
+.lockerr { background: rgba(229,72,77,.15); border: 1px solid var(--danger); color: #ff9ca0; border-radius: 8px; padding: 8px; font-size: 12px; }
+
+.panelmain { flex: 1; display: flex; gap: 18px; padding: 18px; overflow: hidden; }
+.panelcol { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; min-width: 280px; }
+.panelcol.grow { flex: 1; min-width: 0; }
+.panelcol h2 { font-size: 14px; margin: 0 0 12px; }
+.addform { display: flex; flex-direction: column; gap: 10px; }
+.addform label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+.addform input[type=file] { color: var(--muted); font-size: 12px; }
+.addform .hex { padding: 8px 10px; text-transform: none; font-family: inherit; }
+
+.plist { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.prow { display: flex; gap: 12px; align-items: center; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.pthumb { width: 64px; height: 64px; flex: none; background: #191919; border-radius: 6px; }
+.pfields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.pfields .hex { padding: 6px 8px; text-transform: none; font-family: inherit; font-size: 13px; }
+.pfile { color: #6b7280; font-size: 11px; font-family: monospace; }
+.pbtns { display: flex; flex-direction: column; gap: 5px; flex: none; }
+.pbtns .btn { padding: 4px 10px; }
+
+/* Submissions queue */
+.panelcol h2.mt { margin-top: 18px; }
+.subslist { max-height: 46%; }
+.subrow { border-left: 3px solid var(--accent); }
+.subtitle { font-weight: 700; font-size: 14px; }
+.subby { color: var(--accent); font-size: 12px; }
+.subdescr { color: var(--muted); font-size: 12px; white-space: pre-wrap; max-height: 54px; overflow: auto; }
+
+@media (max-width: 820px) { .panelmain { flex-direction: column; overflow-y: auto; } }
